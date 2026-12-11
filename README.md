@@ -2,6 +2,96 @@
 
 RoleAlign compares a PDF or DOCX résumé with a job description or a reviewed university placement posting. It shows what the résumé supports and which requirements could use clearer evidence.
 
+## About
+
+RoleAlign is an intelligent resume analysis and job matching platform designed to help students and job seekers understand how well their resumes align with specific job requirements. Built with AI-powered analysis, RoleAlign provides detailed, evidence-based feedback to improve your chances of landing your dream role.
+
+### Why RoleAlign?
+
+Job applications can feel like a black box. You submit your resume and wonder: "Does my experience actually match what they're looking for?" RoleAlign removes that uncertainty by:
+
+- **Providing transparency** - See exactly which requirements you meet and which need stronger evidence
+- **Offering actionable insights** - Get specific recommendations on how to strengthen your resume
+- **Supporting multiple analysis modes** - Compare against custom job descriptions or curated university placement postings
+- **Ensuring evidence-based results** - Every match is backed by concrete citations from your resume and the job posting
+
+### Key Features
+
+**🎯 Intelligent Matching**
+- AI-powered extraction of job requirements and resume qualifications using Groq LLM
+- Deterministic scoring algorithm ensures consistent, reproducible results
+- Skill normalization handles synonyms and variations (e.g., "JS" and "JavaScript")
+
+**📊 Detailed Analysis**
+- Requirement-by-requirement breakdown showing what you meet and what you don't
+- Direct quotations from job postings with corresponding resume evidence
+- Priority-ranked improvement suggestions
+- Credit-based scoring system for placement roles
+
+**🔍 Dual Analysis Modes**
+1. **Manual Job Description Mode** - Paste any job posting and analyze your resume against it
+2. **Placement Analysis Mode** - Target specific university placement opportunities with pre-reviewed criteria
+
+**💼 Career Development Tools**
+- Learning roadmaps tailored to your target role
+- Technology-specific curriculum recommendations
+- Skill gap analysis with improvement priorities
+- Role family exploration and benchmarking
+
+**🛡️ Privacy First**
+- No upload history is stored
+- Documents are processed only during the request lifecycle
+- Local deployment keeps your data under your control
+- Optional reviewer mode for authorized placement data administration
+
+### Technology Stack
+
+**Backend**
+- **FastAPI** - High-performance REST API with automatic OpenAPI documentation
+- **Python 3.10** - Core analysis, scoring, and document processing
+- **Groq LLM** - Structured information extraction with openai/gpt-oss-120b model
+- **SQLite** - Local storage for placement review decisions
+- **PyPDF2 & python-docx** - Resume document parsing
+
+**Frontend**
+- **React 18** - Modern, component-based UI
+- **Vite** - Fast development and optimized production builds
+- **Vitest** - Unit testing framework
+- **CSS3** - Responsive, accessible styling
+
+**Infrastructure**
+- Cross-platform support (Windows, macOS, Linux)
+- RESTful API design with comprehensive error handling
+- CORS-enabled for local development
+- Automated testing with unittest and Vitest
+
+### Use Cases
+
+**For Students**
+- Prepare for university placement drives with pre-reviewed role criteria
+- Understand which companies and roles align with your current skills
+- Build targeted learning plans to bridge skill gaps
+
+**For Job Seekers**
+- Get objective feedback on resume-job fit before applying
+- Identify which experiences to highlight for different roles
+- Prioritize skill development based on market demands
+
+**For Career Services**
+- Provide data-driven resume counseling
+- Track student readiness for specific placement opportunities
+- Maintain evidence-based approval workflows for placement criteria
+
+### Project Goals
+
+RoleAlign aims to democratize access to intelligent career guidance by:
+- Making resume analysis transparent and actionable
+- Reducing bias in initial screening through evidence-based matching
+- Empowering candidates to present their qualifications effectively
+- Supporting educational institutions in placement preparation
+
+The platform is built as an MVP with extensibility in mind, supporting both general job market applications and specialized university placement workflows.
+
 ## What you can use
 
 - **Manual job description.** Paste a role title and job description. Groq extracts requirements and résumé information, then Python computes the score and shows evidence and improvement priorities.
