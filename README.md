@@ -1,6 +1,6 @@
-# ResumeX
+# RoleAlign
 
-ResumeX compares a PDF or DOCX résumé with a job description or a reviewed university placement posting. It shows what the résumé supports and which requirements could use clearer evidence.
+RoleAlign compares a PDF or DOCX résumé with a job description or a reviewed university placement posting. It shows what the résumé supports and which requirements could use clearer evidence.
 
 ## What you can use
 
@@ -32,8 +32,8 @@ Use Python 3.10 and Node.js 24 with npm. The setup targets Windows 10/11, macOS,
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/Karan7856/ResumeX.git
-cd ResumeX
+git clone https://github.com/nikhil09012004/RoleAlign.git
+cd RoleAlign
 py -3.10 -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 npm.cmd --prefix frontend ci
@@ -43,8 +43,8 @@ Copy-Item .env.example .env
 ### macOS and Linux
 
 ```sh
-git clone https://github.com/Karan7856/ResumeX.git
-cd ResumeX
+git clone https://github.com/nikhil09012004/RoleAlign.git
+cd RoleAlign
 python3.10 -m venv venv
 ./venv/bin/python -m pip install -r requirements.txt
 npm --prefix frontend ci
@@ -73,7 +73,7 @@ In another terminal at the root, run the frontend. On PowerShell use npm.cmd in 
 npm --prefix frontend run dev -- --strictPort
 ```
 
-Open [ResumeX locally](http://127.0.0.1:5173). Select a target role and upload a résumé. Each available role currently uses a reviewed checklist from one company. Use **Manual job description** to enter your own role and JD or when placement data is unavailable.
+Open [RoleAlign locally](http://127.0.0.1:5173). Select a target role and upload a résumé. Each available role currently uses a reviewed checklist from one company. Use **Manual job description** to enter your own role and JD or when placement data is unavailable.
 
 The browser defaults to 127.0.0.1:8022. VITE_API_URL overrides the frontend endpoint at Vite startup or build time. Backend CORS allows localhost and 127.0.0.1 on port 5173.
 
@@ -91,7 +91,7 @@ A public clone supports manual analysis. For placement, obtain these exact files
 | job_descriptions/portal_2027/ | Original HTML for quotation and source hash verification |
 | outputs/placement_review/approval-ledger-v1.sqlite3 | Genuine current approvals for the same publication |
 
-Keep all these assets private. With missing catalogue files, placement endpoints return 503. With an intact catalogue and missing approvals, scoring remains unavailable. Optional local reviewer administration uses RESUMEX_REVIEW_MODE, RESUMEX_REVIEWER_ID and RESUMEX_REVIEW_TOKEN in the backend process environment. See [local reviewer setup](docs/placement-evidence-review.md).
+Keep all these assets private. With missing catalogue files, placement endpoints return 503. With an intact catalogue and missing approvals, scoring remains unavailable. Optional local reviewer administration uses ROLEALIGN_REVIEW_MODE, ROLEALIGN_REVIEWER_ID and ROLEALIGN_REVIEW_TOKEN in the backend process environment. See [local reviewer setup](docs/placement-evidence-review.md).
 
 ## API
 
@@ -142,7 +142,7 @@ For contributions, open an issue or a pull request with a focused change and its
 
 ## Privacy and limitations
 
-The API reads uploaded documents for the duration of the request. Multipart parsing can use temporary files. ResumeX does not keep an upload history. Extracted text goes to Groq. Use documents you are authorized to share and review the provider's data terms. Scanned PDFs need a text layer. This local MVP covers the reviewed criteria and has no production deployment support. Screenshots are omitted because no release-ready screenshot was selected.
+The API reads uploaded documents for the duration of the request. Multipart parsing can use temporary files. RoleAlign does not keep an upload history. Extracted text goes to Groq. Use documents you are authorized to share and review the provider's data terms. Scanned PDFs need a text layer. This local MVP covers the reviewed criteria and has no production deployment support. Screenshots are omitted because no release-ready screenshot was selected.
 
 If the browser cannot connect, check the Vite address and backend health. A stale backend on port 8000 can respond to health while missing placement endpoints. If port 8022 or 5173 is occupied, identify the owner before stopping it. After changing VITE_API_URL, restart Vite. For missing model access, verify the backend account quota and key configuration.
 
